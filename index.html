@@ -1,86 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090711">
-  <title>Freek — Verification Initiative</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #090711;
-      color: #f5f2ff;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    main {
-      width: 100%;
-      max-width: 720px;
-      padding: 42px;
-      background: #151121;
-      border: 1px solid #34234f;
-      border-radius: 22px;
-      text-align: center;
-    }
-    .logo {
-      font-size: 46px;
-      font-weight: 800;
-      color: #b68aff;
-      letter-spacing: 3px;
-    }
-    h1 { font-size: 32px; margin-bottom: 12px; }
-    p {
-      color: #bcb5cc;
-      line-height: 1.7;
-    }
-    .button {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      background: #8956d9;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .button:hover { background: #a16df0; }
-    footer {
-      margin-top: 40px;
-      font-size: 12px;
-      color: #777084;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>Freek — Independent Verification Initiative</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#090711;
+color:#f5f1ff;
+font-family:Arial,Helvetica,sans-serif;
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+border-bottom:1px solid #211a31;
+}
+.brand{font-size:25px;font-weight:800;letter-spacing:2px}
+.brand span{color:#a879f5}
+.tag{color:#a99bbd;font-size:13px}
+.hero{
+max-width:1000px;
+margin:auto;
+padding:110px 25px 100px;
+}
+.label{
+color:#b48af4;
+font-size:13px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+h1{
+font-size:clamp(42px,8vw,76px);
+line-height:1.08;
+margin:25px 0;
+letter-spacing:-3px;
+}
+h1 span{color:#ad7cf2}
+.description{
+max-width:650px;
+color:#b8afc8;
+font-size:17px;
+line-height:1.8;
+}
+.button{
+display:inline-block;
+margin-top:30px;
+padding:16px 27px;
+background:#8955d5;
+color:white;
+text-decoration:none;
+border-radius:9px;
+font-weight:bold;
+transition:.2s;
+}
+.button:hover{background:#a477ee;transform:translateY(-2px)}
+section{
+max-width:1000px;
+margin:auto;
+padding:65px 25px;
+border-top:1px solid #211a31;
+}
+h2{font-size:30px;margin-bottom:20px}
+.section-text{color:#aaa1ba;line-height:1.8;max-width:750px}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+margin-top:30px;
+}
+.card{
+background:#151020;
+border:1px solid #302341;
+border-radius:13px;
+padding:25px;
+}
+.card h3{color:#c09af7}
+.card p{color:#aaa1ba;line-height:1.7;font-size:14px}
+.status{
+display:inline-block;
+padding:8px 13px;
+border:1px solid #7550a4;
+border-radius:30px;
+color:#c6a4f5;
+font-size:12px;
+}
+footer{
+padding:35px 20px;
+text-align:center;
+color:#766d84;
+border-top:1px solid #211a31;
+font-size:12px;
+line-height:1.8;
+}
+a{cursor:pointer}
+</style>
 </head>
 <body>
-  <main>
-    <div class="logo">F</div>
-    <h1>Freek Verification</h1>
-    <p>
-      Freek is an independent verification initiative
-      focused on authenticity, transparency and trust
-      across Telegram.
-    </p>
 
-    <p>
-      Our goal is to help users identify authentic
-      accounts, communities and services.
-    </p>
+<header>
+<div class="brand">F<span>reek</span></div>
+<div class="tag">Independent initiative</div>
+</header>
 
-    <a class="button" href="https://t.me/FreekVerifyBot">
-      Official Freek Bot
-    </a>
+<div class="hero">
+<div class="label">✦ Independent Verification Initiative</div>
+<h1>Trust starts<br>with <span>authenticity.</span></h1>
 
-    <p>Project status: Under development.</p>
+<p class="description">
+Freek is an independent project focused on authenticity,
+transparency and trust across Telegram. We aim to develop
+an initiative dedicated to identifying authentic accounts
+and communities.
+</p>
 
-    <footer>
-      Freek is not currently an authorized Telegram
-      third-party verifier.
-    </footer>
-  </main>
+<a class="button" href="https://t.me/FreekVerifyBot">
+Official Freek Bot ↗
+</a>
+</div>
+
+<section>
+<div class="status">PROJECT STATUS · UNDER DEVELOPMENT</div>
+<h2>About Freek</h2>
+<p class="section-text">
+Our vision is to help people recognize authentic public
+accounts and communities through a transparent approach
+to verification. Freek is currently under development.
+</p>
+
+<div class="cards">
+<div class="card">
+<h3>Authenticity</h3>
+<p>Our goal is to support confidence in the identity of public accounts.</p>
+</div>
+<div class="card">
+<h3>Transparency</h3>
+<p>We aim to establish clear and understandable principles.</p>
+</div>
+<div class="card">
+<h3>Trust</h3>
+<p>We believe credibility should be based on clear standards.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Project status</h2>
+<p class="section-text">
+Freek is an independent project in its early development
+stage. It is not currently an authorized Telegram
+third-party verifier. Updates will be published as
+the project develops.
+</p>
+<a class="button" href="https://t.me/FreekVerifyBot">
+Contact Freek ↗
+</a>
+</section>
+
+<footer>
+© 2026 Freek — Independent Verification Initiative<br>
+Independent project. Not affiliated with Telegram.
+</footer>
+
 </body>
 </html>
