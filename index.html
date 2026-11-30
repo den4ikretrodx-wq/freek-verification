@@ -2,183 +2,711 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090711">
-<title>Freek — Verification Initiative</title>
-<meta name="description" content="Freek is an independent initiative focused on authenticity, transparency and trust across Telegram.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090811">
+<meta name="description" content="Freek — Independent Verification Initiative. Authenticity, transparency and trust.">
+<title>Freek — Independent Verification</title>
+
 <style>
-:root{--bg:#090711;--panel:#13101e;--panel2:#191326;--purple:#a879f5;--text:#f6f1ff;--muted:#aaa0ba;--line:#30243f}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+:root{
+  --bg:#090811;
+  --panel:#12101e;
+  --panel2:#191629;
+  --purple:#9874ff;
+  --purple2:#7049e8;
+  --text:#f5f2ff;
+  --muted:#aaa4bd;
+  --border:rgba(255,255,255,.09);
+  --green:#65d6a0;
+  --red:#ff7777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.65;
+}
 a{color:inherit;text-decoration:none}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090711ed;backdrop-filter:blur(15px);z-index:10}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
-nav{display:flex;gap:23px;font-size:13px;color:var(--muted)}
-nav a:hover{color:white}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(9,8,17,.91);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+.navlinks{display:flex;gap:20px;align-items:center}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:white}
 .menu{display:none;background:none;border:0;color:white;font-size:25px}
-.hero{max-width:1100px;margin:auto;padding:115px 25px 105px}
-.eyebrow{color:var(--purple);font-size:12px;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(43px,8vw,82px);letter-spacing:-4px;line-height:1.04;margin:25px 0}
-.gradient{background:linear-gradient(90deg,#c7a6ff,#8e5be0);color:transparent;background-clip:text}
-.lead{max-width:680px;color:var(--muted);font-size:17px;line-height:1.9}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn{padding:14px 21px;border-radius:9px;background:#8955d5;color:white;font-weight:700;font-size:13px;border:1px solid #a477ee;display:inline-block}
-.btn.secondary{background:transparent;border-color:var(--line);color:#e5d8fa}
-.btn:hover{filter:brightness(1.2)}
-section{max-width:1100px;margin:auto;padding:75px 25px;border-top:1px solid var(--line);scroll-margin-top:75px}
-.kicker{color:var(--purple);font-size:11px;letter-spacing:2px;text-transform:uppercase}
-h2{font-size:34px;margin:12px 0 18px;letter-spacing:-1px}
-h3{font-size:17px;margin-top:0}
-.description{color:var(--muted);line-height:1.85;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:25px}
-.card p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:0}
-.number{color:var(--purple);font-size:12px;letter-spacing:2px;margin-bottom:15px}
-.status{display:inline-block;border:1px solid #68468c;color:#c5a5f4;border-radius:30px;padding:8px 13px;font-size:11px;letter-spacing:1px}
-.steps{counter-reset:step}
-.step{position:relative;padding:0 0 25px 55px;border-left:1px solid #604187;margin-left:12px}
-.step:before{counter-increment:step;content:counter(step);position:absolute;left:-13px;top:0;width:25px;height:25px;border-radius:50%;background:#8955d5;display:grid;place-items:center;font-size:12px}
-.step p{color:var(--muted);font-size:14px;line-height:1.7}
-form{max-width:650px;display:grid;gap:13px;margin-top:25px}
-input,textarea,select{width:100%;padding:14px;background:#100c19;color:white;border:1px solid var(--line);border-radius:8px;font:inherit}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;padding:12px 19px;border-radius:11px;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  color:white;font-weight:750;border:0;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn.small{padding:9px 13px;font-size:13px}
+.hero{
+  min-height:590px;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero:before{
+  content:"";position:absolute;width:550px;height:550px;
+  border-radius:50%;background:#7049e8;
+  filter:blur(180px);opacity:.2;right:-100px;top:-150px;
+}
+.hero-content{position:relative;max-width:760px;padding:90px 0}
+.eyebrow{
+  display:inline-block;padding:7px 12px;border-radius:30px;
+  border:1px solid rgba(152,116,255,.35);
+  background:rgba(152,116,255,.09);
+  color:#c8b7ff;font-size:12px;font-weight:750;
+  letter-spacing:1px;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(43px,8vw,82px);
+  line-height:1.05;letter-spacing:-4px;
+  margin:25px 0;
+}
+.gradient{
+  background:linear-gradient(100deg,#fff,#bca8ff 60%,#8c69ef);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{font-size:18px;color:var(--muted);max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.notice{
+  margin-top:28px;padding:15px 17px;border-radius:12px;
+  border:1px solid rgba(255,196,100,.22);
+  background:rgba(255,196,100,.055);
+  color:#dfc99e;font-size:13px;
+}
+section{padding:85px 0;border-bottom:1px solid var(--border)}
+.section-head{max-width:700px;margin-bottom:35px}
+.kicker{
+  color:var(--purple);font-size:12px;font-weight:800;
+  letter-spacing:1.8px;text-transform:uppercase;
+}
+h2{font-size:clamp(29px,5vw,43px);line-height:1.2;margin:10px 0 15px}
+h3{font-size:19px;margin-bottom:9px}
+p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{
+  padding:23px;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;
+}
+.card p{font-size:14px}
+.card .symbol{font-size:25px;margin-bottom:13px}
+.steps{display:grid;gap:12px}
+.step{
+  display:grid;grid-template-columns:48px 1fr;gap:17px;
+  padding:20px;border:1px solid var(--border);
+  background:var(--panel);border-radius:14px;
+}
+.step-num{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+  background:rgba(152,116,255,.14);color:#c6b4ff;font-weight:900;
+}
+.pill{
+  display:inline-block;padding:5px 9px;border-radius:30px;
+  background:rgba(152,116,255,.12);color:#c5b2ff;
+  font-size:11px;font-weight:800;
+}
+ul.clean{padding-left:20px;color:var(--muted);font-size:14px}
+ul.clean li{margin:8px 0}
+.form{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:25px;
+}
+.field{margin:15px 0}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,textarea,select{
+  width:100%;padding:13px 14px;border-radius:10px;
+  background:#0c0b15;border:1px solid var(--border);
+  color:white;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
 textarea{min-height:110px;resize:vertical}
-label{font-size:12px;color:#c8b9dc}
-.notice{padding:17px;border:1px solid #68468c;background:#171022;border-radius:10px;color:#cbb6e9;font-size:13px;line-height:1.7;margin-top:20px}
-.faq details{border-bottom:1px solid var(--line);padding:19px 0}
-.faq summary{cursor:pointer;font-weight:700}
-.faq details p{color:var(--muted);line-height:1.8;font-size:14px}
-footer{border-top:1px solid var(--line);padding:35px 7%;color:#81768f;font-size:12px;line-height:2}
-footer a{color:#c6a5f3}
-@media(max-width:750px){
-nav{display:none;position:absolute;top:74px;left:0;right:0;background:#100c19;padding:22px;flex-direction:column;border-bottom:1px solid var(--line)}
-nav.open{display:flex}.menu{display:block}
-.hero{padding-top:85px}h1{letter-spacing:-2px}
+small,.smalltext{font-size:12px;color:var(--muted)}
+.form-message{
+  margin-top:15px;padding:13px;border-radius:10px;
+  background:rgba(255,196,100,.07);
+  border:1px solid rgba(255,196,100,.2);
+  color:#e4cda0;font-size:13px;
+}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border)}
+th{color:#c9b9ff}
+td{color:var(--muted)}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.faq details{
+  padding:17px 0;border-bottom:1px solid var(--border)
+}
+.faq summary{cursor:pointer;font-weight:750}
+.faq details p{padding-top:12px;font-size:14px}
+footer{padding:45px 0}
+.footer-inner{
+  display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:25px
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--muted)}
+.disclaimer{
+  margin-top:25px;padding:17px;
+  border:1px solid var(--border);border-radius:12px;
+  font-size:12px;color:var(--muted)
+}
+.hidden{display:none!important}
+@media(max-width:850px){
+  .navlinks{
+    display:none;position:absolute;top:72px;left:0;right:0;
+    padding:20px;background:#100e1b;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;align-items:flex-start
+  }
+  .navlinks.open{display:flex}
+  .menu{display:block}
+  .grid{grid-template-columns:1fr}
+  .grid.two{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+  section{padding:65px 0}
+  .hero{min-height:520px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<a class="logo" href="#home">F<span>reek</span></a>
-<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-<nav>
-<a href="#about">About</a>
-<a href="#guidelines">Guidelines</a>
-<a href="#process">Process</a>
-<a href="#apply">Apply</a>
-<a href="#faq">FAQ</a>
-<a href="#contact">Contact</a>
-</nav>
+  <div class="container nav">
+    <a class="logo" href="#home">Freek<span>.</span></a>
+    <button class="menu" id="menuButton" aria-label="Open menu">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#standards">Standards</a>
+      <a href="#process">Process</a>
+      <a href="#apply">Apply</a>
+      <a href="#registry">Registry</a>
+      <a href="#appeals">Appeals</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="https://t.me/FreekVerifyBot">Freek Bot ↗</a>
+  </div>
 </header>
 
-<main id="home">
-<div class="hero">
-<div class="eyebrow">✦ Independent Verification Initiative</div>
-<h1>Trust starts<br>with <span class="gradient">authenticity.</span></h1>
-<p class="lead">Freek is an independent project focused on authenticity, transparency and trust across Telegram. Our goal is to develop a clear and responsible approach to identifying authentic public accounts and communities.</p>
-<div class="actions">
-<a class="btn" href="https://t.me/FreekVerifyBot">Official Freek Bot ↗</a>
-<a class="btn secondary" href="#about">Discover Freek</a>
-</div>
-</div>
-
-<section id="about">
-<div class="kicker">01 / About</div>
-<h2>About Freek</h2>
-<p class="description">Freek aims to build an independent initiative that helps people recognize authentic public accounts, communities and services. We believe trust should be based on transparency, clear standards and responsible verification practices.</p>
-<div class="grid">
-<div class="card"><div class="number">01 — AUTHENTICITY</div><h3>Authenticity</h3><p>Supporting confidence in the identity of public accounts and communities.</p></div>
-<div class="card"><div class="number">02 — TRANSPARENCY</div><h3>Transparency</h3><p>Clear principles and understandable verification criteria.</p></div>
-<div class="card"><div class="number">03 — TRUST</div><h3>Trust</h3><p>Credibility built on evidence, consistency and responsible decisions.</p></div>
-</div>
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">✦ Independent Verification Initiative</span>
+      <h1>Trust starts<br>with <span class="gradient">authenticity.</span></h1>
+      <p class="lead">
+        Freek is an independent initiative focused on authenticity,
+        transparency and trust across Telegram.
+        Our mission is to help people recognize authentic accounts,
+        communities and organizations.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#standards">Explore standards →</a>
+        <a class="btn secondary" href="https://t.me/FreekVerifyBot">Official Freek Bot ↗</a>
+      </div>
+      <div class="notice">
+        <strong>Project status:</strong> Independent initiative.
+        Freek is not currently authorized by Telegram as a third-party verifier.
+        No Telegram verification marks are issued by this website.
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="guidelines">
-<div class="kicker">02 / Guidelines</div>
-<h2>Verification Guidelines</h2>
-<p class="description">The following principles describe the standards Freek intends to use when reviewing verification requests. They are proposed project guidelines, not an active official Telegram verification service.</p>
-<div class="grid">
-<div class="card"><h3>Authentic identity</h3><p>Applicants should represent a real person, organization, brand or public community and provide information that supports their identity.</p></div>
-<div class="card"><h3>Public presence</h3><p>Applicants should provide public references that help establish their identity and connection to the account.</p></div>
-<div class="card"><h3>Consistency</h3><p>Names, logos, descriptions and external references should be consistent wherever possible.</p></div>
-<div class="card"><h3>No impersonation</h3><p>Accounts created to impersonate another person, organization or service should not qualify.</p></div>
-</div>
-<div class="notice">Freek is currently under development. These guidelines are preliminary and do not represent an active verification decision or authorization from Telegram.</div>
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">About Freek</span>
+      <h2>Built around trust.</h2>
+      <p>
+        Online identity should be clear, reliable and verifiable.
+        Freek is being developed as a transparent framework for
+        assessing the authenticity of public identities.
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol">◈</div>
+        <h3>Authenticity</h3>
+        <p>Evidence-based assessment of whether an account represents the person or organization it claims to represent.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">⌁</div>
+        <h3>Transparency</h3>
+        <p>Clear criteria, understandable decisions and publicly documented project policies.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">✦</div>
+        <h3>Trust</h3>
+        <p>Consistent procedures designed to reduce impersonation and misleading identity claims.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="standards">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Verification standards</span>
+      <h2>What authenticity means.</h2>
+      <p>These are proposed Freek assessment standards. They do not represent Telegram's official verification requirements.</p>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <span class="pill">01 · Identity</span>
+        <h3>Identity confirmation</h3>
+        <p>Applicants should demonstrate that they are the person, organization or project represented by the account.</p>
+      </article>
+      <article class="card">
+        <span class="pill">02 · Ownership</span>
+        <h3>Account control</h3>
+        <p>Applicants should demonstrate control over the Telegram account and relevant official external channels.</p>
+      </article>
+      <article class="card">
+        <span class="pill">03 · Public presence</span>
+        <h3>Independent recognition</h3>
+        <p>Public references, official websites and established external profiles may help establish authenticity.</p>
+      </article>
+      <article class="card">
+        <span class="pill">04 · Integrity</span>
+        <h3>No misleading claims</h3>
+        <p>Applicants must not impersonate others, falsify evidence or misrepresent their affiliation with Telegram.</p>
+      </article>
+    </div>
+    <div class="card" style="margin-top:17px">
+      <h3>Important assessment principles</h3>
+      <ul class="clean">
+        <li>Popularity alone does not establish authenticity.</li>
+        <li>A username or profile picture alone is not sufficient proof.</li>
+        <li>Payment must never guarantee a positive decision.</li>
+        <li>Private documents must not be published in the public registry.</li>
+        <li>Decisions should be based on evidence, not personal preference.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="eligibility">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Eligibility</span>
+      <h2>Who may be assessed?</h2>
+      <p>The proposed framework covers several kinds of public identities.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol">♙</div>
+        <h3>Individuals</h3>
+        <p>Public figures, creators, professionals and other people with an independently verifiable identity.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">▦</div>
+        <h3>Organizations</h3>
+        <p>Registered companies, institutions, charities and recognized organizations.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">◎</div>
+        <h3>Communities & projects</h3>
+        <p>Established public projects and communities with identifiable ownership and official presence.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="process">
-<div class="kicker">03 / Process</div>
-<h2>Verification Process</h2>
-<p class="description">The intended review process is designed to be understandable and evidence-based.</p>
-<div class="steps" style="margin-top:35px">
-<div class="step"><h3>Submit a request</h3><p>Provide the account username and information about the identity it represents.</p></div>
-<div class="step"><h3>Identity review</h3><p>Review available public references and supporting information.</p></div>
-<div class="step"><h3>Assessment</h3><p>Evaluate the request against the published authenticity principles.</p></div>
-<div class="step"><h3>Decision and communication</h3><p>Communicate the outcome and provide an explanation where possible.</p></div>
-</div>
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Review process</span>
+      <h2>Every step matters.</h2>
+      <p>The intended process is designed to be consistent, documented and resistant to abuse.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div><h3>Application</h3><p>The applicant identifies the Telegram account and explains the identity being represented.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div><h3>Evidence collection</h3><p>Relevant public links and appropriate proof of ownership are collected through a secure process.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div><h3>Identity assessment</h3><p>Reviewers compare the submitted information with independent and authoritative sources.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div><h3>Decision</h3><p>The applicant receives a documented decision and, where applicable, an explanation of the result.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div><h3>Publication</h3><p>Only appropriate public information is listed in the registry, with the applicant's privacy protected.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">06</div>
+        <div><h3>Ongoing review</h3><p>Reports, appeals and evidence of impersonation may trigger a reassessment.</p></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="apply">
-<div class="kicker">04 / Applications</div>
-<h2>Apply for Verification</h2>
-<p class="description">The application interface is a project preview. Submitting this form does not currently send a request or grant any verification status.</p>
-<form onsubmit="event.preventDefault();alert('Applications are not open yet. Please contact Freek for project updates.')">
-<label>Telegram username</label>
-<input placeholder="@username" required>
-<label>Account type</label>
-<select required>
-<option value="">Select account type</option>
-<option>Individual</option>
-<option>Organization</option>
-<option>Brand or business</option>
-<option>Community</option>
-<option>Other</option>
-</select>
-<label>Official website or public reference</label>
-<input type="url" placeholder="https://">
-<label>Additional information</label>
-<textarea placeholder="Tell us what identity this account represents..."></textarea>
-<button class="btn" type="submit">Preview application</button>
-</form>
-<div class="notice">Applications are not currently being accepted. This demonstration form does not transmit or store personal information.</div>
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Applications</span>
+      <h2>Request an assessment.</h2>
+      <p>This is the planned application interface. Applications are not currently open.</p>
+    </div>
+    <div class="form">
+      <form id="applicationForm">
+        <div class="field">
+          <label for="appType">Applicant category</label>
+          <select id="appType" required>
+            <option value="">Select category</option>
+            <option>Individual</option>
+            <option>Organization</option>
+            <option>Community</option>
+            <option>Public project</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="appName">Name or organization</label>
+          <input id="appName" required maxlength="120" placeholder="Your public name">
+        </div>
+        <div class="field">
+          <label for="appTelegram">Telegram username</label>
+          <input id="appTelegram" required placeholder="@username">
+        </div>
+        <div class="field">
+          <label for="appWebsite">Official website or public profile</label>
+          <input id="appWebsite" type="url" placeholder="https://example.com">
+        </div>
+        <div class="field">
+          <label for="appReason">Why should this identity be assessed?</label>
+          <textarea id="appReason" required maxlength="1500" placeholder="Describe your public identity and relevant evidence"></textarea>
+        </div>
+        <button class="btn" type="submit">Check application status</button>
+        <div class="form-message">
+          <strong>Applications are not open.</strong><br>
+          This demonstration form does not transmit or store information.
+          Do not enter private documents, passwords or sensitive personal data.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="registry">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Public registry</span>
+      <h2>Transparency by design.</h2>
+      <p>A future public directory will list identities whose status can be independently checked.</p>
+    </div>
+    <div class="card">
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Identity</th>
+              <th>Telegram</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="4" class="empty">
+                No verified entries yet.<br>
+                <small>The public registry is not active.</small>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="smalltext" style="margin-top:14px">
+        No person or organization should be considered Freek-verified based on this empty demonstration registry.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Status system</span>
+      <h2>Clear and accountable decisions.</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="pill">Under review</span>
+        <h3>Pending</h3>
+        <p>An application has been received by the future review system and awaits assessment.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Approved</span>
+        <h3>Accepted</h3>
+        <p>An identity has passed the applicable review process. This does not imply Telegram endorsement.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Review required</span>
+        <h3>Suspended or revoked</h3>
+        <p>A status may be suspended during investigation or revoked when the criteria are no longer met.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="appeals">
-<div class="kicker">05 / Appeals</div>
-<h2>Appeals & Reviews</h2>
-<p class="description">When verification reviews become available, Freek intends to provide a clear way to request reconsideration. Appeals should include the relevant username, the original decision and any additional evidence. No appeal process is currently active.</p>
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Appeals and reports</span>
+      <h2>Decisions can be challenged.</h2>
+      <p>A fair verification framework needs a way to correct mistakes and report abuse.</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Appeal a decision</h3>
+        <p>Applicants should be able to request reconsideration and provide relevant additional evidence.</p>
+      </div>
+      <div class="card">
+        <h3>Report impersonation</h3>
+        <p>Users should be able to report misleading identity claims, fraudulent marks or impersonation.</p>
+      </div>
+    </div>
+    <div class="form" style="margin-top:17px">
+      <form id="appealForm">
+        <div class="field">
+          <label for="appealType">Request type</label>
+          <select id="appealType" required>
+            <option value="">Select request</option>
+            <option>Appeal a decision</option>
+            <option>Report impersonation</option>
+            <option>Report misleading verification claim</option>
+            <option>Request correction</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="appealUsername">Relevant Telegram username</label>
+          <input id="appealUsername" required placeholder="@username">
+        </div>
+        <div class="field">
+          <label for="appealDetails">Details</label>
+          <textarea id="appealDetails" required maxlength="1500" placeholder="Describe the issue"></textarea>
+        </div>
+        <button class="btn secondary" type="submit">Check appeal status</button>
+        <div class="form-message">
+          The appeals system is not active. This form does not submit or store reports.
+        </div>
+      </form>
+    </div>
+  </div>
 </section>
 
-<section id="faq" class="faq">
-<div class="kicker">06 / Help</div>
-<h2>Frequently Asked Questions</h2>
-<details><summary>What is Freek?</summary><p>Freek is an independent project focused on authenticity and transparency across Telegram.</p></details>
-<details><summary>Is Freek an official Telegram partner?</summary><p>No. Freek is not currently authorized by Telegram as a third-party verification service.</p></details>
-<details><summary>Can I get verified right now?</summary><p>No. Verification applications are not currently open.</p></details>
-<details><summary>Does Freek guarantee verification?</summary><p>No. No verification outcome is guaranteed. Any future review would depend on published criteria and available evidence.</p></details>
-<details><summary>How can I contact Freek?</summary><p>You can visit the Freek Telegram bot for project updates and contact information.</p></details>
+<section id="privacy">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Privacy</span>
+      <h2>Protecting applicant information.</h2>
+      <p>Privacy must be part of the project from the beginning.</p>
+    </div>
+    <div class="card">
+      <ul class="clean">
+        <li>Never request Telegram passwords, login codes or two-factor authentication codes.</li>
+        <li>Collect only information necessary for a defined assessment.</li>
+        <li>Do not publish private identity documents or personal contact details.</li>
+        <li>Restrict access to evidence to authorized reviewers.</li>
+        <li>Define retention and deletion periods before accepting real applications.</li>
+        <li>Provide a way to request correction or deletion of personal information.</li>
+      </ul>
+      <p style="margin-top:16px;font-size:13px">
+        This is a proposed privacy framework, not a complete legal privacy notice.
+        A real service must publish a legally reviewed policy before collecting personal data.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Terms and integrity</span>
+      <h2>Rules of the initiative.</h2>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Applicant responsibilities</h3>
+        <ul class="clean">
+          <li>Provide accurate and truthful information.</li>
+          <li>Do not submit forged or misleading evidence.</li>
+          <li>Do not impersonate another person or organization.</li>
+          <li>Notify reviewers if ownership or identity details change.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Project responsibilities</h3>
+        <ul class="clean">
+          <li>Apply published criteria consistently.</li>
+          <li>Protect confidential applicant information.</li>
+          <li>Explain decisions where reasonably possible.</li>
+          <li>Correct errors and review credible reports.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transparency">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Transparency</span>
+      <h2>Accountability matters.</h2>
+      <p>A mature verification initiative should publish meaningful information about its operations.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Public methodology</h3>
+        <p>Publish the criteria and explain material changes to the review process.</p>
+      </div>
+      <div class="card">
+        <h3>Decision records</h3>
+        <p>Maintain appropriate internal records without exposing private applicant information.</p>
+      </div>
+      <div class="card">
+        <h3>Periodic reports</h3>
+        <p>When operational, publish aggregate application, approval, rejection and appeal statistics.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:17px">
+      <span class="pill">Current project status</span>
+      <h3 style="margin-top:12px">Development stage</h3>
+      <p>Freek is an independent project in development. Its review infrastructure, public registry and application process are not yet operational.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2>Frequently asked questions.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is Freek an official Telegram project?</summary>
+        <p>No. Freek is independent and is not currently authorized by Telegram as a third-party verification service.</p>
+      </details>
+      <details>
+        <summary>Can Freek issue Telegram verification marks?</summary>
+        <p>No. Only Telegram can authorize a third-party verifier to use its verification system. Freek does not currently have that authorization.</p>
+      </details>
+      <details>
+        <summary>Are applications open?</summary>
+        <p>No. The application interface is currently a demonstration and does not transmit applications.</p>
+      </details>
+      <details>
+        <summary>Does paying guarantee verification?</summary>
+        <p>No. Payment must never guarantee an identity assessment or a positive decision.</p>
+      </details>
+      <details>
+        <summary>Can a decision be appealed?</summary>
+        <p>An appeals procedure is part of the proposed framework, but it is not operational yet.</p>
+      </details>
+      <details>
+        <summary>How can I contact Freek?</summary>
+        <p>You can open the Freek Telegram bot using the contact link on this website.</p>
+      </details>
+      <details>
+        <summary>Does a Freek listing mean Telegram endorses an account?</summary>
+        <p>No. Any future independent Freek listing would not represent Telegram endorsement or approval.</p>
+      </details>
+    </div>
+  </div>
 </section>
 
 <section id="contact">
-<div class="kicker">07 / Contact</div>
-<h2>Stay connected.</h2>
-<p class="description">Follow the development of Freek and receive project updates through our Telegram presence.</p>
-<div class="actions">
-<a class="btn" href="https://t.me/FreekVerifyBot">Freek Telegram Bot ↗</a>
-</div>
-</section>
-
-<section>
-<div class="status">PROJECT STATUS · UNDER DEVELOPMENT</div>
-<h2>Building trust, responsibly.</h2>
-<p class="description">Freek is in its early development stage. It is not currently an authorized Telegram third-party verifier and does not issue official Telegram verification marks.</p>
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Contact</span>
+      <h2>Let's build trust.</h2>
+      <p>For project information and future announcements, visit the Freek Telegram bot.</p>
+    </div>
+    <a class="btn" href="https://t.me/FreekVerifyBot">Open Freek Bot ↗</a>
+  </div>
 </section>
 </main>
 
 <footer>
-<strong>FREek — Independent Verification Initiative</strong><br>
-Independent project. Not affiliated with or endorsed by Telegram.<br>
-© 2026 Freek. All rights reserved.
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="#home">Freek<span>.</span></a>
+        <p style="font-size:13px;margin-top:8px">Independent Verification Initiative</p>
+      </div>
+      <div class="footer-links">
+        <a href="#standards">Standards</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#rules">Terms</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://t.me/FreekVerifyBot">Telegram</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Important notice</strong><br>
+      Freek is an independent initiative and is not affiliated with,
+      endorsed by, or authorized by Telegram. The website does not
+      currently provide verification services, accept applications,
+      issue verification marks or maintain an operational public registry.
+      Telegram verification and third-party verifier authorization are
+      controlled by Telegram.
+    </div>
+    <p style="font-size:12px;margin-top:22px">
+      © <span id="year"></span> Freek. Independent Verification Initiative.
+    </p>
+  </div>
 </footer>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const navlinks = document.getElementById("navlinks");
+
+menuButton.addEventListener("click", () => {
+  navlinks.classList.toggle("open");
+});
+
+navlinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navlinks.classList.remove("open"));
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("applicationForm").addEventListener("submit", event => {
+  event.preventDefault();
+  alert("Freek applications are not open yet. This demonstration form does not send or save your information.");
+});
+
+document.getElementById("appealForm").addEventListener("submit", event => {
+  event.preventDefault();
+  alert("The Freek appeals system is not active yet. This demonstration form does not send or save your information.");
+});
+</script>
 </body>
 </html>
